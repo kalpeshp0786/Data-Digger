@@ -1,300 +1,220 @@
-# Data-Digger
 # E-Commerce Store Database Management System
 
-## Project Overview
+## About the Project
 
-The E-Commerce Store Database Management System is a MySQL project designed to manage customers, products, orders, and order details.
+The E-Commerce Store Database Management System is a MySQL-based project developed to manage the basic data of an online shopping store.
 
-This project demonstrates how SQL can be used to store, update, delete, retrieve, and analyze data in an e-commerce database. It uses primary keys, foreign keys, constraints, joins, aggregate functions, subqueries, and date functions to perform different database operations.
+This project stores and manages customer information, product details, customer orders, and order details. It demonstrates how SQL queries can be used to insert, retrieve, update, delete, and analyze data in a relational database.
 
-## Objectives
+The project also uses primary keys, foreign keys, constraints, joins, subqueries, aggregate functions, and date functions to perform different database operations.
+
+## Project Objectives
 
 - To create and manage an e-commerce database using MySQL.
-- To store customer information.
-- To manage product prices and stock.
-- To maintain customer orders and order details.
-- To perform INSERT, SELECT, UPDATE, and DELETE operations.
-- To understand primary keys and foreign keys.
-- To use SQL constraints for data integrity.
-- To retrieve information using filtering and sorting.
-- To calculate sales and order statistics using aggregate functions.
+- To store customer details and product information.
+- To manage orders and their associated product details.
+- To perform CRUD operations using SQL.
+- To maintain relationships between database tables.
+- To apply constraints for data accuracy and integrity.
+- To analyze product prices, order amounts, and sales quantities.
+- To practice SQL queries using real-world e-commerce examples.
 
 ## Technologies Used
 
-- MySQL
-- MySQL Workbench
-- SQL
+- **Database:** MySQL
+- **Database Tool:** MySQL Workbench
+- **Language:** SQL
 
-## Database Name
+## Database Information
 
-```sql
-ecommerce_store
-```
+**Database Name:** `ecommerce_store`
 
-The database is created using:
+The database contains four tables:
 
-```sql
-CREATE DATABASE IF NOT EXISTS ecommerce_store;
-USE ecommerce_store;
-```
+1. `Customers`
+2. `Products`
+3. `Orders`
+4. `OrderDetails`
 
-## Database Tables
-
-This project contains four tables.
+## Database Schema
 
 ### 1. Customers
 
-The `Customers` table stores customer information.
+Stores the information of customers.
 
 | Column | Data Type | Description |
 |---|---|---|
-| CustomerID | INT | Primary key and auto-increment ID |
+| CustomerID | INT | Primary key, auto-increment |
 | Name | VARCHAR(100) | Customer name |
-| Email | VARCHAR(100) | Unique customer email |
+| Email | VARCHAR(100) | Unique email address |
 | Address | VARCHAR(255) | Customer address |
 
 ### 2. Products
 
-The `Products` table stores product information.
+Stores the products available in the store.
 
 | Column | Data Type | Description |
 |---|---|---|
-| ProductID | INT | Primary key and auto-increment ID |
-| ProductName | VARCHAR(100) | Name of the product |
+| ProductID | INT | Primary key, auto-increment |
+| ProductName | VARCHAR(100) | Product name |
 | Price | DECIMAL(10,2) | Product price |
 | Stock | INT | Available stock quantity |
 
 ### 3. Orders
 
-The `Orders` table stores customer order information.
+Stores customer order information.
 
 | Column | Data Type | Description |
 |---|---|---|
-| OrderID | INT | Primary key and auto-increment ID |
+| OrderID | INT | Primary key, auto-increment |
 | CustomerID | INT | Foreign key referencing Customers |
 | OrderDate | DATE | Date of the order |
 | TotalAmount | DECIMAL(10,2) | Total order amount |
 
 ### 4. OrderDetails
 
-The `OrderDetails` table stores individual product details for each order.
+Stores the products and quantities associated with each order.
 
 | Column | Data Type | Description |
 |---|---|---|
-| OrderDetailID | INT | Primary key and auto-increment ID |
+| OrderDetailID | INT | Primary key, auto-increment |
 | OrderID | INT | Foreign key referencing Orders |
 | ProductID | INT | Foreign key referencing Products |
 | Quantity | INT | Quantity ordered |
-| SubTotal | DECIMAL(10,2) | Subtotal for the order detail |
+| SubTotal | DECIMAL(10,2) | Subtotal amount |
 
-## Table Relationships
+## Entity Relationship
 
-The database uses foreign keys to connect the tables.
+The tables are connected through primary keys and foreign keys.
 
 ```text
 Customers
     |
     | CustomerID
     |
-    +-------- Orders
-                  |
-                  | OrderID
-                  |
-                  +-------- OrderDetails
-                                |
-                                | ProductID
-                                |
-                             Products
+    | One-to-Many
+    |
+  Orders
+    |
+    | OrderID
+    |
+    | One-to-Many
+    |
+OrderDetails
+    |
+    | ProductID
+    |
+    | Many-to-One
+    |
+ Products
 ```
 
-- One customer can have multiple orders.
-- One order can contain multiple order details.
-- Each order detail references a product.
-- Foreign key constraints help maintain relationships between tables.
+**Relationships:**
 
-## SQL Operations Performed
+- One customer can place multiple orders.
+- One order can contain multiple order-detail records.
+- Each order-detail record references a product.
+- A product can appear in multiple order-detail records.
+
+## Features and SQL Operations
 
 ### 1. Database and Table Creation
 
-- Create the database if it does not already exist.
-- Select the database.
-- Drop existing project tables before recreating them.
-- Create four tables with primary keys, foreign keys, and constraints.
+- Creates the `ecommerce_store` database if it does not exist.
+- Selects the database for subsequent queries.
+- Creates four related tables.
+- Defines primary keys, foreign keys, and data constraints.
 
-### 2. INSERT Operations
+### 2. Insert Records
 
-The project inserts sample records into:
+The project inserts sample data into all four tables.
 
-- Customers
-- Products
-- Orders
-- OrderDetails
+- Five customers
+- Six initial products
+- Six orders
+- Eight order-detail records
 
-These records are used to test and demonstrate SQL queries.
+The script also inserts and removes a temporary customer and a temporary order to demonstrate deletion.
 
-### 3. SELECT Operations
+### 3. Retrieve Records
 
-The project retrieves records from individual tables and displays customer, product, order, and order-detail information.
+Uses `SELECT` queries to display table data and retrieve specific records.
 
-Examples include:
+Examples include finding Alice's customer record and displaying the details of a particular customer, product, or order.
 
-```sql
-SELECT * FROM Customers;
+### 4. Update Records
 
-SELECT * FROM Products;
+Demonstrates updating existing data, including:
 
-SELECT * FROM Orders;
+- Changing a customer's address.
+- Updating a product's price.
+- Updating an order's total amount.
 
-SELECT * FROM OrderDetails;
-```
+### 5. Delete Records
 
-### 4. UPDATE Operations
+Demonstrates deleting temporary records and removing products with zero stock.
 
-The project updates customer addresses, product prices, and order amounts.
+### 6. Filter and Sort Data
 
-Examples:
+Uses `WHERE`, `BETWEEN`, and `ORDER BY` to:
 
-```sql
-UPDATE Customers
-SET Address = '99 Salt Lake, Kolkata, West Bengal'
-WHERE CustomerID = 3;
-```
-
-```sql
-UPDATE Products
-SET Price = 499.00
-WHERE ProductID = 103;
-```
-
-```sql
-UPDATE Orders
-SET TotalAmount = 2599.00
-WHERE OrderID = 202;
-```
-
-### 5. DELETE Operations
-
-The project demonstrates deleting temporary customer records, temporary orders, and products with zero stock.
-
-Example:
-
-```sql
-DELETE FROM Products
-WHERE Stock = 0;
-```
-
-### 6. Filtering and Sorting
-
-The project uses `WHERE`, `BETWEEN`, and `ORDER BY` to filter and sort records.
-
-Examples:
-
-- Find products within a specified price range.
-- Display products in descending order of price.
-- Find orders placed during the last 30 days.
-- Retrieve customer records by name.
+- Find products within a price range.
+- Display products from highest to lowest price.
+- Find orders placed within the last 30 days.
+- Retrieve records using specific conditions.
 
 ### 7. Aggregate Functions
 
-The project uses aggregate functions to analyze data.
+Uses SQL aggregate functions to calculate:
 
 | Function | Purpose |
 |---|---|
-| `COUNT()` | Counts records |
-| `SUM()` | Calculates the total |
-| `AVG()` | Calculates the average |
-| `MAX()` | Finds the maximum value |
-| `MIN()` | Finds the minimum value |
-
-Examples include calculating total revenue, highest and lowest product prices, average order amount, and the number of times a product appears in order details.
+| `COUNT()` | Counts matching records |
+| `SUM()` | Calculates total revenue or quantity |
+| `AVG()` | Calculates the average order amount |
+| `MAX()` | Finds the highest value |
+| `MIN()` | Finds the lowest value |
 
 ### 8. Subqueries
 
-The project uses subqueries to find the most expensive and cheapest products.
-
-Example:
-
-```sql
-SELECT *
-FROM Products
-WHERE Price = (
-    SELECT MAX(Price)
-    FROM Products
-);
-```
+Uses nested queries to find the most expensive and cheapest products based on their prices.
 
 ### 9. JOIN and GROUP BY
 
-The project joins `OrderDetails` with `Products` to analyze product sales.
+Combines `OrderDetails` and `Products` to calculate the total quantity ordered for each product and display the top three products by quantity.
 
-Example:
+### 10. Date Functions
 
-```sql
-SELECT p.ProductName,
-       SUM(od.Quantity) AS Total_Quantity_Ordered
-FROM OrderDetails od
-JOIN Products p ON od.ProductID = p.ProductID
-GROUP BY p.ProductID, p.ProductName
-ORDER BY Total_Quantity_Ordered DESC
-LIMIT 3;
-```
+Uses `CURDATE()` and `DATE_SUB()` to generate sample order dates relative to the current date and retrieve recent orders.
 
-This query displays the three products with the highest total quantities ordered among the remaining product records.
+## Important SQL Concepts Used
 
-## SQL Constraints Used
-
-### Primary Key
-
-Uniquely identifies each record in a table.
-
-### Foreign Key
-
-Connects related tables and maintains referential integrity.
-
-### NOT NULL
-
-Ensures that required columns contain values.
-
-### UNIQUE
-
-Prevents duplicate email addresses in the Customers table.
-
-### CHECK
-
-Restricts values according to specified conditions, such as non-negative prices and positive order quantities.
-
-### DEFAULT
-
-Sets the default stock quantity to `0` when no stock value is supplied.
-
-### ON UPDATE CASCADE
-
-Updates related foreign key values when the referenced key changes.
-
-### ON DELETE RESTRICT
-
-Prevents deletion of referenced customer or product records when dependent records exist.
-
-### ON DELETE CASCADE
-
-Automatically deletes associated order details when their referenced order is deleted.
-
-## Project Structure
-
-```text
-E-Commerce-Store/
-|
-├── ecommerce_store.sql
-└── README.md
-```
-
-Save your SQL script as `ecommerce_store.sql`, or use your existing SQL filename.
+- `CREATE DATABASE`
+- `CREATE TABLE`
+- `INSERT INTO`
+- `SELECT`
+- `UPDATE`
+- `DELETE`
+- `WHERE`
+- `BETWEEN`
+- `ORDER BY`
+- `GROUP BY`
+- `LIMIT`
+- `JOIN`
+- Subqueries
+- Aggregate functions
+- Date functions
+- Primary keys and foreign keys
+- `CHECK`, `UNIQUE`, `NOT NULL`, and `DEFAULT` constraints
+- `ON UPDATE CASCADE`
+- `ON DELETE CASCADE`
+- `ON DELETE RESTRICT`
 
 ## How to Run the Project
 
 ### Step 1: Install MySQL
 
-Install MySQL Server and MySQL Workbench, if they are not already installed.
+Install MySQL Server and MySQL Workbench on your computer.
 
 ### Step 2: Open MySQL Workbench
 
@@ -302,39 +222,68 @@ Open MySQL Workbench and connect to your MySQL server.
 
 ### Step 3: Open the SQL File
 
-Open your saved SQL script in the SQL Editor.
+Open your project SQL script in the MySQL Workbench SQL Editor.
+
+Suggested filename:
+
+`ecommerce_store.sql`
 
 ### Step 4: Execute the Script
 
-Execute the script to create the database, create the tables, insert sample data, and run the queries.
+Execute the SQL script. It will create the database, create the tables, insert the sample records, and run the queries in sequence.
 
-The script uses `DROP TABLE IF EXISTS`, so running it again will remove and recreate the four project tables and their sample data. Do not run it against important existing data.
+### Step 5: Check the Results
 
-### Step 5: View the Results
+View the result grids in MySQL Workbench to check customer information, products, orders, and the results of the analysis queries.
 
-Execute the queries and check the result grids in MySQL Workbench to see the retrieved and analyzed data.
+**Important:** The script drops and recreates the four tables at the beginning. Running it again will remove existing data in those tables and replace it with the sample data. Do not execute it on a database containing important records.
+
+## Project Structure
+
+```text
+E-Commerce-Store/
+|
+|-- ecommerce_store.sql
+|-- README.md
+```
+
+## Expected Results
+
+After running the script successfully, you can view:
+
+- Customer records and updated addresses.
+- Product records sorted by price.
+- Products within a specified price range.
+- The most expensive and cheapest products.
+- Orders for a selected customer.
+- Highest, lowest, and average order amounts.
+- Orders placed within the last 30 days.
+- Total revenue calculated from order details.
+- The top three products by total quantity ordered.
+- The number of times a particular product appears in order details.
+
+The results involving order dates depend on the date when the SQL script is executed.
 
 ## Learning Outcomes
 
-Through this project, I learned:
+By completing this project, I learned how to:
 
-- How to create a database and tables in MySQL.
-- How to insert, update, delete, and retrieve records.
-- How primary keys and foreign keys work.
-- How to apply SQL constraints.
-- How to use filtering and sorting operations.
-- How to use aggregate functions.
-- How to write subqueries.
-- How to join multiple tables.
-- How to group and analyze product sales.
-- How to use date functions for order analysis.
-- How to maintain relationships between database tables.
+- Design a relational database with multiple tables.
+- Create primary key and foreign key relationships.
+- Insert, update, delete, and retrieve records.
+- Apply constraints to maintain data integrity.
+- Filter and sort records using SQL.
+- Use aggregate functions for data analysis.
+- Write subqueries and join multiple tables.
+- Group data and calculate product sales quantities.
+- Use date functions to retrieve recent orders.
+- Execute SQL scripts using MySQL Workbench.
 
 ## Conclusion
 
-The E-Commerce Store Database Management System demonstrates the practical use of MySQL in managing e-commerce data.
+The E-Commerce Store Database Management System is a practical SQL project that demonstrates how an online store's basic data can be organized and analyzed using MySQL.
 
-It covers database creation, table relationships, data manipulation, constraints, joins, subqueries, aggregate functions, and sales analysis. This project provides a foundation for understanding relational database management and writing SQL queries for real-world applications.
+It provides hands-on experience with database creation, table relationships, data manipulation, constraints, joins, subqueries, aggregate functions, and date-based queries. The project strengthens the fundamental SQL skills required for database management and further application development.
 
 ## Author
 
